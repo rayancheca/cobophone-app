@@ -10,8 +10,22 @@ const MONTHS: Record<AppLanguage, string[]> = {
   es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
 };
+const WEEKDAYS_LONG: Record<AppLanguage, string[]> = {
+  es: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+};
 
 const pad = (n: number) => String(n).padStart(2, '0');
+
+/** Localized full weekday name for a JS weekday index (0=Sun). */
+export function weekdayLong(weekday: number, language: AppLanguage): string {
+  return WEEKDAYS_LONG[language][weekday] ?? '';
+}
+
+/** "HH:MM" from minutes-since-midnight (wall clock). */
+export function clockFromMinutes(minutes: number): string {
+  return `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
+}
 
 /** Money string respecting locale placement: "79 €" (es) / "€79" (en). */
 export function formatMoney(amount: number, language: AppLanguage): string {

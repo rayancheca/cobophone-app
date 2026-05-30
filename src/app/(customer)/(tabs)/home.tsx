@@ -16,13 +16,11 @@ import { computeOpenStatus } from '@/lib/openStatus';
 import { contact } from '@/lib/contact';
 import { actionIcon, deviceIcon } from '@/lib/iconography';
 import { SHOP_HOURS, toMadridParts } from '@/config/businessHours';
+import { clockFromMinutes, weekdayLong } from '@/lib/format';
 import type { AppLanguage } from '@/i18n';
 import type { DeviceType } from '@/types';
 
 const HOME_DEVICES: DeviceType[] = ['phone', 'tablet', 'smartwatch', 'laptop', 'console', 'controller', 'tv', 'scooter'];
-
-const clock = (minutes: number) =>
-  `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 
 export default function CustomerHome() {
   const theme = useTheme();
@@ -63,12 +61,12 @@ export default function CustomerHome() {
                 gap: theme.spacing.md,
                 padding: theme.spacing.base,
                 borderRadius: theme.radii.md,
-                backgroundColor: `${theme.colors.warning}1A`,
+                backgroundColor: `${theme.colors.warning}22`,
                 borderWidth: 1,
-                borderColor: `${theme.colors.warning}55`,
+                borderColor: `${theme.colors.warning}66`,
               }}
             >
-              <Icon name={actionIcon.warning} size={20} color="warning" />
+              <Icon name={actionIcon.warning} size={20} color="warning" accessibilityLabel={t('openStatus.closed')} />
               <Text variant="body" color="textPrimary" style={{ flex: 1 }}>
                 {holiday.message[language]}
               </Text>
@@ -247,10 +245,7 @@ function ContactAction({
 
 function HoursList({ todayWeekday, language }: { todayWeekday: number; language: AppLanguage }) {
   const theme = useTheme();
-  const days =
-    language === 'es'
-      ? ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
-      : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const { t } = useT();
   const order = [1, 2, 3, 4, 5, 6, 0]; // Monday-first
   return (
     <View style={{ gap: 8 }}>
@@ -260,10 +255,10 @@ function HoursList({ todayWeekday, language }: { todayWeekday: number; language:
         return (
           <View key={wd} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Text variant="body" rawColor={isToday ? theme.colors.primary : theme.colors.textPrimary}>
-              {days[wd]}
+              {weekdayLong(wd, language)}
             </Text>
             <Text variant="body" rawColor={isToday ? theme.colors.primary : theme.colors.textMuted}>
-              {hours ? `${clock(hours.open)} – ${clock(hours.close)}` : language === 'es' ? 'Cerrado' : 'Closed'}
+              {hours ? `${clockFromMinutes(hours.open)} – ${clockFromMinutes(hours.close)}` : t('openStatus.closed')}
             </Text>
           </View>
         );

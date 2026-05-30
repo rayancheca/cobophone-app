@@ -259,7 +259,8 @@
     "priceAmount": "Price (EUR)",
     "phone": "Phone",
     "createdAt": "Requested",
-    "advanceTo": "Advance to {{stage}}"
+    "advanceTo": "Advance to {{stage}}",
+    "workshopAuthor": "Workshop"
   },
   "errors": {
     "generic": "Something went wrong.",

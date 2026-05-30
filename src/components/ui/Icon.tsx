@@ -15,9 +15,24 @@ export interface IconProps {
   size?: number;
   color?: ColorToken;
   rawColor?: string;
+  /** Provide when the icon conveys meaning on its own (announced to readers). */
+  accessibilityLabel?: string;
 }
 
-export function Icon({ name, size = 22, color = 'textPrimary', rawColor }: IconProps) {
+export function Icon({ name, size = 22, color = 'textPrimary', rawColor, accessibilityLabel }: IconProps) {
   const theme = useTheme();
-  return <MaterialCommunityIcons name={name} size={size} color={rawColor ?? theme.colors[color]} />;
+  const meaningful = accessibilityLabel != null;
+  return (
+    <MaterialCommunityIcons
+      name={name}
+      size={size}
+      color={rawColor ?? theme.colors[color]}
+      accessible={meaningful}
+      accessibilityRole={meaningful ? 'image' : undefined}
+      accessibilityLabel={accessibilityLabel}
+      // Decorative by default: hide from the reader so it doesn't read the glyph name.
+      importantForAccessibility={meaningful ? 'yes' : 'no-hide-descendants'}
+      accessibilityElementsHidden={!meaningful}
+    />
+  );
 }

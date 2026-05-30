@@ -259,7 +259,8 @@
     "priceAmount": "Precio (EUR)",
     "phone": "Teléfono",
     "createdAt": "Solicitada",
-    "advanceTo": "Avanzar a {{stage}}"
+    "advanceTo": "Avanzar a {{stage}}",
+    "workshopAuthor": "Taller"
   },
   "errors": {
     "generic": "Algo salió mal.",

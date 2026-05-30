@@ -43,7 +43,9 @@ export function RepairListCard({ repair, now, onPress, showCustomer = false }: R
               borderRadius: theme.radii.md,
               alignItems: 'center',
               justifyContent: 'center',
-              backgroundColor: theme.colors.primarySoft,
+              backgroundColor: theme.colors.surfaceElevated,
+              borderWidth: 1,
+              borderColor: theme.colors.border,
             }}
           >
             <Icon name={deviceIcon[repair.deviceType]} size={24} color="primary" />

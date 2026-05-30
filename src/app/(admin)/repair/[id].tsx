@@ -233,7 +233,7 @@ export default function AdminRepairDetail() {
         visible={noteOpen}
         onClose={() => setNoteOpen(false)}
         onSave={(text) => {
-          addNote(repair.id, text, 'Taller');
+          addNote(repair.id, text, t('admin.workshopAuthor'));
           setNoteOpen(false);
         }}
       />

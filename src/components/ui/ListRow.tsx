@@ -34,6 +34,8 @@ export function ListRow({
 
   const body = (
     <View
+      accessible={!onPress}
+      accessibilityLabel={!onPress ? (value ? `${label}: ${value}` : label) : undefined}
       style={{
         flexDirection: 'row',
         alignItems: 'center',

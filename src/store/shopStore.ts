@@ -40,13 +40,17 @@ export const useShopStore = create<ShopState>((set, get) => ({
   },
 
   setAcceptingBookings: (value) => {
-    set({ acceptingBookings: value });
-    persist({ acceptingBookings: value, holiday: get().holiday });
+    // Build the full config from current state once, then set + persist it
+    // atomically so concurrent toggles can't persist a torn snapshot.
+    const config: ShopConfig = { acceptingBookings: value, holiday: get().holiday };
+    set(config);
+    persist(config);
   },
 
   setHoliday: (enabled, message) => {
     const holiday = { enabled, message: message ?? get().holiday.message };
-    set({ holiday });
-    persist({ acceptingBookings: get().acceptingBookings, holiday });
+    const config: ShopConfig = { acceptingBookings: get().acceptingBookings, holiday };
+    set(config);
+    persist(config);
   },
 }));

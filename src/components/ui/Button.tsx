@@ -95,7 +95,7 @@ export function Button({
         haptic={haptic}
         accessibilityLabel={accessibilityLabel ?? title}
         testID={testID}
-        style={[containerBase, theme.shadows.glow(theme.colors.primaryGlow)]}
+        style={[containerBase, isInert ? null : theme.shadows.glow(theme.colors.primaryGlow)]}
       >
         <LinearGradient
           colors={theme.colors.primaryGradient}
@@ -123,7 +123,7 @@ export function Button({
       haptic={haptic}
       accessibilityLabel={accessibilityLabel ?? title}
       testID={testID}
-      style={[containerBase, variant === 'secondary' ? theme.shadows.sm : null]}
+      style={[containerBase, variant === 'secondary' && !isInert ? theme.shadows.sm : null]}
     >
       <View style={[inner, surfaceStyle]}>{label}</View>
     </PressableScale>

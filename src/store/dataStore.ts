@@ -174,9 +174,13 @@ export const useDataStore = create<DataState>((set, get) => ({
   },
 
   clearHold: (repairId) => {
+    // Clearing a hold must also drop the override set by setHold(), otherwise
+    // the repair stays frozen at the hold stage (override wins in derivation).
     set((s) => ({
       repairs: s.repairs.map((r) =>
-        r.id === repairId ? withDerivedStatus(touch({ ...r, onHold: false, holdReason: null })) : r,
+        r.id === repairId
+          ? withDerivedStatus(touch({ ...r, onHold: false, holdReason: null, adminStageOverride: null }))
+          : r,
       ),
     }));
   },

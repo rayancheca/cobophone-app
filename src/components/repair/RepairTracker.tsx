@@ -14,6 +14,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '@/theme';
 import { useT } from '@/i18n/useT';
 import { Badge, Icon, Text } from '@/components/ui';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { actionIcon } from '@/lib/iconography';
 import { stageMeta } from '@/lib/stageMeta';
 import { formatRelative } from '@/lib/format';
@@ -60,18 +61,20 @@ export function RepairTracker({ repair, progress }: RepairTrackerProps) {
   const x0 = PAD_X;
   const routeW = Math.max(0, width - PAD_X * 2);
 
+  const reduced = useReducedMotion();
   const prog = useSharedValue(0);
   const bob = useSharedValue(0);
   const pulse = useSharedValue(0);
 
   useEffect(() => {
-    prog.value = withTiming(fraction, { duration: 800, easing: Easing.out(Easing.cubic) });
-  }, [fraction, prog]);
+    prog.value = reduced ? fraction : withTiming(fraction, { duration: 800, easing: Easing.out(Easing.cubic) });
+  }, [fraction, prog, reduced]);
 
   useEffect(() => {
+    if (reduced) return; // honour Reduce Motion: skip the looping bob/pulse
     bob.value = withRepeat(withSequence(withTiming(-3, { duration: 380 }), withTiming(0, { duration: 380 })), -1, true);
     pulse.value = withRepeat(withTiming(1, { duration: 1200, easing: Easing.inOut(Easing.quad) }), -1, true);
-  }, [bob, pulse]);
+  }, [bob, pulse, reduced]);
 
   const fillStyle = useAnimatedStyle(() => ({ width: prog.value * routeW }));
   const vanStyle = useAnimatedStyle(() => ({
@@ -96,7 +99,13 @@ export function RepairTracker({ repair, progress }: RepairTrackerProps) {
 
   return (
     <View>
-      <View style={{ height: LINE_Y + NODE_R + 16 }} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+      <View
+        style={{ height: LINE_Y + NODE_R + 16 }}
+        onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+        accessible
+        accessibilityRole="progressbar"
+        accessibilityLabel={`${t('repairs.trackTitle')}: ${t(`stages.${progress.currentStage}`)}`}
+      >
         {routeW > 0 ? (
           <>
             {/* dotted baseline */}

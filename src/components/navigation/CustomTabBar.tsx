@@ -6,6 +6,7 @@ import { Tabs } from 'expo-router';
 
 import { useTheme } from '@/theme';
 import { fireHaptic } from '@/lib/haptics';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { Icon, type MCIName, Text } from '@/components/ui';
 
 const SPRING = { mass: 0.5, damping: 16, stiffness: 220 } as const;
@@ -30,13 +31,15 @@ export function CustomTabBar({ state, descriptors, navigation, icons }: CustomTa
   const insets = useSafeAreaInsets();
   const [innerWidth, setInnerWidth] = useState(0);
 
+  const reduced = useReducedMotion();
   const count = state.routes.length;
   const itemWidth = innerWidth > 0 ? innerWidth / count : 0;
   const tx = useSharedValue(0);
 
   useEffect(() => {
-    tx.value = withSpring(state.index * itemWidth, SPRING);
-  }, [state.index, itemWidth, tx]);
+    const target = state.index * itemWidth;
+    tx.value = reduced ? target : withSpring(target, SPRING);
+  }, [state.index, itemWidth, tx, reduced]);
 
   const indicatorStyle = useAnimatedStyle(() => ({ transform: [{ translateX: tx.value }] }));
 

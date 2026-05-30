@@ -23,7 +23,7 @@ export function ScreenHeader({ title, subtitle, right }: ScreenHeaderProps) {
         marginBottom: theme.spacing.lg,
       }}
     >
-      <View style={{ flex: 1, gap: 4 }}>
+      <View style={{ flex: 1, gap: theme.spacing.xs }}>
         <Text variant="display">{title}</Text>
         {subtitle ? (
           <Text variant="body" color="textMuted">

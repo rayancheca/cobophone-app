@@ -57,6 +57,8 @@ export function Input({
       <View style={field}>
         {leftIcon}
         <TextInput
+          accessibilityLabel={label ?? rest.placeholder}
+          accessibilityHint={error ?? hint}
           style={[
             theme.variantStyle('bodyLg'),
             {

@@ -25,7 +25,8 @@ export function Badge({ label, tone = 'neutral', solid = false, dot = false }: B
   };
 
   const accent = toneColor[tone];
-  const softBg = `${accent}22`;
+  // ~22% tint so soft badges read clearly on both the warm light surface and dark.
+  const softBg = `${accent}38`;
 
   const container: ViewStyle = {
     flexDirection: 'row',
@@ -41,7 +42,7 @@ export function Badge({ label, tone = 'neutral', solid = false, dot = false }: B
   };
 
   return (
-    <View style={container}>
+    <View style={container} accessible accessibilityLabel={label}>
       {dot ? (
         <View
           style={{
