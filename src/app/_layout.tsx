@@ -1,15 +1,60 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import { useColorScheme } from 'react-native';
+import { useEffect, useState } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavThemeProvider } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import '@/i18n';
+import { hydrateLanguage } from '@/i18n';
+import { ThemeProvider, useAppFonts, useTheme } from '@/theme';
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+void SplashScreen.preventAutoHideAsync().catch(() => {});
+
+/** Gate first render on fonts + persisted-language hydration. */
+function useBootstrap(): boolean {
+  const [fontsLoaded, fontError] = useAppFonts();
+  const [langReady, setLangReady] = useState(false);
+
+  useEffect(() => {
+    hydrateLanguage().finally(() => setLangReady(true));
+  }, []);
+
+  const ready = (fontsLoaded || !!fontError) && langReady;
+
+  useEffect(() => {
+    if (ready) void SplashScreen.hideAsync().catch(() => {});
+  }, [ready]);
+
+  return ready;
+}
+
+function RootContent() {
+  const ready = useBootstrap();
+  const theme = useTheme();
+
+  if (!ready) return null; // native splash stays visible
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <NavThemeProvider value={theme.isDark ? DarkTheme : DefaultTheme}>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: theme.colors.background },
+          animation: 'slide_from_right',
+        }}
+      />
+    </NavThemeProvider>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <ThemeProvider>
+          <RootContent />
+        </ThemeProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }

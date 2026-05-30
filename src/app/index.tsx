@@ -1,98 +1,61 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { View } from 'react-native';
+import { router } from 'expo-router';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { useTheme } from '@/theme';
+import { useT } from '@/i18n/useT';
+import { Badge, Button, Card, Screen, StaggerItem, Text } from '@/components/ui';
+import { Wordmark } from '@/components/brand/Wordmark';
+import { AppearanceControls } from '@/components/settings/AppearanceControls';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+/**
+ * Phase 1 placeholder home. Demonstrates the theme system, i18n toggles and
+ * the base UI kit. Phase 2 replaces this with the auth gate + role routing.
+ */
+export default function Home() {
+  const theme = useTheme();
+  const { t } = useT();
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <Screen atmosphere>
+      <View style={{ gap: theme.spacing.xl }}>
+        <StaggerItem index={0}>
+          <Wordmark size="lg" />
+        </StaggerItem>
+
+        <StaggerItem index={1}>
+          <View style={{ gap: theme.spacing.sm }}>
+            <Text variant="displayXl">{t('home.heroTitle')}</Text>
+            <Text variant="bodyLg" color="textMuted">
+              {t('common.tagline')}
+            </Text>
+          </View>
+        </StaggerItem>
+
+        <StaggerItem index={2}>
+          <Card glow padding="xl">
+            <View style={{ gap: theme.spacing.base }}>
+              <Badge label={t('common.appName')} tone="primary" dot />
+              <Text variant="title">{t('auth.welcomeTitle')}</Text>
+              <Text variant="body" color="textMuted">
+                {t('auth.welcomeSubtitle')}
+              </Text>
+              <Button title={t('common.repairMyDevice')} fullWidth onPress={() => {}} />
+            </View>
+          </Card>
+        </StaggerItem>
+
+        <StaggerItem index={3}>
+          <Card>
+            <AppearanceControls />
+          </Card>
+        </StaggerItem>
+
+        {__DEV__ ? (
+          <StaggerItem index={4}>
+            <Button title={t('dev.title')} variant="ghost" onPress={() => router.push('/dev/components')} />
+          </StaggerItem>
+        ) : null}
+      </View>
+    </Screen>
   );
 }
-
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});

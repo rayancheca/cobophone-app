@@ -32,6 +32,19 @@ yarn-error.*
 
 # local env files
 .env*.local
+.env
+.env.*
+!.env.example
+
+# secrets / credentials (never commit)
+**/serviceAccountKey.json
+**/firebase-service-account*.json
+**/*service-account*.json
+secrets/
+
+# Firebase app config (contains project keys; add locally — see CLAUDE.md Phase 4)
+google-services.json
+GoogleService-Info.plist
 
 # typescript
 *.tsbuildinfo
