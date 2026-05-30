@@ -12,4 +12,6 @@ export { Sheet, type SheetProps } from './Sheet';
 export { Icon, type IconProps, type MCIName, type ColorToken } from './Icon';
 export { AtmosphereBackground } from './AtmosphereBackground';
 export { Screen, type ScreenProps } from './Screen';
+export { ScreenHeader, type ScreenHeaderProps } from './ScreenHeader';
+export { ListRow, type ListRowProps } from './ListRow';
 export { StaggerItem, type StaggerItemProps } from './Stagger';

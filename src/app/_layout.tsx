@@ -7,6 +7,8 @@ import * as SplashScreen from 'expo-splash-screen';
 import '@/i18n';
 import { hydrateLanguage } from '@/i18n';
 import { ThemeProvider, useAppFonts, useTheme } from '@/theme';
+import { useAuthStore } from '@/store/authStore';
+import { useAuthRedirect } from '@/store/useAuthRedirect';
 
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -31,6 +33,13 @@ function useBootstrap(): boolean {
 function RootContent() {
   const ready = useBootstrap();
   const theme = useTheme();
+  const hydrateAuth = useAuthStore((s) => s.hydrate);
+
+  useEffect(() => {
+    void hydrateAuth();
+  }, [hydrateAuth]);
+
+  useAuthRedirect();
 
   if (!ready) return null; // native splash stays visible
 
@@ -42,7 +51,13 @@ function RootContent() {
           contentStyle: { backgroundColor: theme.colors.background },
           animation: 'slide_from_right',
         }}
-      />
+      >
+        <Stack.Screen name="index" />
+        <Stack.Screen name="(auth)" />
+        <Stack.Screen name="(customer)" />
+        <Stack.Screen name="(admin)" />
+        <Stack.Screen name="dev/components" options={{ presentation: 'modal' }} />
+      </Stack>
     </NavThemeProvider>
   );
 }
