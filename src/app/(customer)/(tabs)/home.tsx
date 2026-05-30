@@ -185,12 +185,12 @@ export default function CustomerHome() {
 function DeviceTile({ device, label, onPress }: { device: DeviceType; label: string; onPress: () => void }) {
   const theme = useTheme();
   return (
-    <PressableScale onPress={onPress} accessibilityLabel={label} style={{ width: '23%' }} scaleTo={0.94}>
-      <View style={{ alignItems: 'center', gap: 6 }}>
+    <PressableScale onPress={onPress} accessibilityLabel={label} style={{ width: '31%' }} scaleTo={0.94}>
+      <View style={{ alignItems: 'center', gap: 8 }}>
         <View
           style={{
             width: '100%',
-            aspectRatio: 1,
+            aspectRatio: 1.25,
             borderRadius: theme.radii.md,
             alignItems: 'center',
             justifyContent: 'center',
@@ -199,9 +199,9 @@ function DeviceTile({ device, label, onPress }: { device: DeviceType; label: str
             borderColor: theme.colors.border,
           }}
         >
-          <Icon name={deviceIcon[device]} size={26} color="primary" />
+          <Icon name={deviceIcon[device]} size={28} color="primary" />
         </View>
-        <Text variant="overline" color="textMuted" numberOfLines={1}>
+        <Text variant="caption" color="textMuted" numberOfLines={1}>
           {label}
         </Text>
       </View>
