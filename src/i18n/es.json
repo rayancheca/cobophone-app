@@ -252,7 +252,14 @@
     "shopStatus": "Estado de la tienda",
     "acceptingBookings": "Aceptando nuevas citas",
     "holidayBanner": "Aviso de festivo / cerrado",
-    "settingsTitle": "Ajustes"
+    "holidayMessage": "Mensaje del aviso",
+    "settingsTitle": "Ajustes",
+    "notePlaceholder": "Escribe una nota para el taller…",
+    "noNotes": "Aún no hay notas.",
+    "priceAmount": "Precio (EUR)",
+    "phone": "Teléfono",
+    "createdAt": "Solicitada",
+    "advanceTo": "Avanzar a {{stage}}"
   },
   "errors": {
     "generic": "Algo salió mal.",

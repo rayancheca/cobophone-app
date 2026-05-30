@@ -53,4 +53,5 @@ export const STORAGE_KEYS = {
   language: 'cobophone.language',
   devRole: 'cobophone.devRole',
   catalogCache: 'cobophone.catalogCache',
+  shopConfig: 'cobophone.shopConfig',
 } as const;

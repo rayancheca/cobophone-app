@@ -14,9 +14,11 @@ interface RepairListCardProps {
   repair: Repair;
   now: Date;
   onPress: () => void;
+  /** Show the customer name (admin queue). */
+  showCustomer?: boolean;
 }
 
-export function RepairListCard({ repair, now, onPress }: RepairListCardProps) {
+export function RepairListCard({ repair, now, onPress, showCustomer = false }: RepairListCardProps) {
   const theme = useTheme();
   const { t, language } = useT();
   const progress = deriveStageProgress(repair, now);
@@ -51,7 +53,7 @@ export function RepairListCard({ repair, now, onPress }: RepairListCardProps) {
               {repair.model}
             </Text>
             <Text variant="caption" color="textMuted">
-              {repair.brand} · {t('repairs.ticket', { id: repair.id })}
+              {showCustomer ? repair.customerName : repair.brand} · {t('repairs.ticket', { id: repair.id })}
             </Text>
           </View>
           <Badge label={t(`stages.${progress.currentStage}`)} tone={tone} dot />

@@ -10,6 +10,7 @@ import { ThemeProvider, useAppFonts, useTheme } from '@/theme';
 import { useAuthStore } from '@/store/authStore';
 import { useAuthRedirect } from '@/store/useAuthRedirect';
 import { useDataStore } from '@/store/dataStore';
+import { useShopStore } from '@/store/shopStore';
 
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -36,11 +37,13 @@ function RootContent() {
   const theme = useTheme();
   const hydrateAuth = useAuthStore((s) => s.hydrate);
   const hydrateData = useDataStore((s) => s.hydrate);
+  const hydrateShop = useShopStore((s) => s.hydrate);
 
   useEffect(() => {
     void hydrateAuth();
     hydrateData();
-  }, [hydrateAuth, hydrateData]);
+    void hydrateShop();
+  }, [hydrateAuth, hydrateData, hydrateShop]);
 
   useAuthRedirect();
 

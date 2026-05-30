@@ -8,6 +8,7 @@ import { Wordmark } from '@/components/brand/Wordmark';
 import { RepairTracker } from '@/components/repair/RepairTracker';
 import { useAuthStore } from '@/store/authStore';
 import { useDataStore } from '@/store/dataStore';
+import { useShopStore } from '@/store/shopStore';
 import { useNow } from '@/hooks/useNow';
 import { useRepairProgress } from '@/hooks/useRepairProgress';
 import { deriveStageProgress } from '@/lib/repairProgress';
@@ -29,6 +30,7 @@ export default function CustomerHome() {
   const now = useNow(30_000);
   const user = useAuthStore((s) => s.user);
   const repairs = useDataStore((s) => s.repairs);
+  const holiday = useShopStore((s) => s.holiday);
 
   const myRepairs = repairs.filter((r) => r.customerUid === user?.uid);
   const activeRepair = myRepairs.find((r) => deriveStageProgress(r, now).currentStage !== 'completed');
@@ -52,6 +54,27 @@ export default function CustomerHome() {
             />
           </View>
         </StaggerItem>
+
+        {holiday.enabled ? (
+          <StaggerItem index={1}>
+            <View
+              style={{
+                flexDirection: 'row',
+                gap: theme.spacing.md,
+                padding: theme.spacing.base,
+                borderRadius: theme.radii.md,
+                backgroundColor: `${theme.colors.warning}1A`,
+                borderWidth: 1,
+                borderColor: `${theme.colors.warning}55`,
+              }}
+            >
+              <Icon name={actionIcon.warning} size={20} color="warning" />
+              <Text variant="body" color="textPrimary" style={{ flex: 1 }}>
+                {holiday.message[language]}
+              </Text>
+            </View>
+          </StaggerItem>
+        ) : null}
 
         <StaggerItem index={1}>
           <View style={{ gap: 6 }}>

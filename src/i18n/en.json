@@ -252,7 +252,14 @@
     "shopStatus": "Shop status",
     "acceptingBookings": "Accepting new bookings",
     "holidayBanner": "Holiday / closed banner",
-    "settingsTitle": "Settings"
+    "holidayMessage": "Banner message",
+    "settingsTitle": "Settings",
+    "notePlaceholder": "Write a note for the workshop…",
+    "noNotes": "No notes yet.",
+    "priceAmount": "Price (EUR)",
+    "phone": "Phone",
+    "createdAt": "Requested",
+    "advanceTo": "Advance to {{stage}}"
   },
   "errors": {
     "generic": "Something went wrong.",
