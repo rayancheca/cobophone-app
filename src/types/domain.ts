@@ -44,6 +44,7 @@ export type RepairTypeKey =
   | 'console_repair'
   | 'controller_repair'
   | 'smartwatch_repair'
+  | 'tv_repair'
   | 'scooter_repair';
 
 export interface BilingualText {

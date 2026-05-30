@@ -32,7 +32,7 @@ export function useAuthRedirect(): void {
 
     const target = role === 'admin' ? '(admin)' : '(customer)';
     if (group !== target) {
-      router.replace(role === 'admin' ? '/(admin)/dashboard' : '/(customer)/home');
+      router.replace(role === 'admin' ? '/(admin)/(tabs)/dashboard' : '/(customer)/(tabs)/home');
     }
   }, [status, role, segments, router]);
 }

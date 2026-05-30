@@ -14,4 +14,5 @@ export { AtmosphereBackground } from './AtmosphereBackground';
 export { Screen, type ScreenProps } from './Screen';
 export { ScreenHeader, type ScreenHeaderProps } from './ScreenHeader';
 export { ListRow, type ListRowProps } from './ListRow';
+export { BackBar, type BackBarProps } from './BackBar';
 export { StaggerItem, type StaggerItemProps } from './Stagger';

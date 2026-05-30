@@ -1,27 +1,13 @@
-import { Tabs } from 'expo-router';
+import { Stack } from 'expo-router';
 
-import { useT } from '@/i18n/useT';
-import { CustomTabBar } from '@/components/navigation/CustomTabBar';
-import type { MCIName } from '@/components/ui';
-
-const icons: Record<string, MCIName> = {
-  home: 'home-variant',
-  services: 'view-grid-outline',
-  repairs: 'progress-wrench',
-  profile: 'account-circle-outline',
-};
-
-export default function CustomerLayout() {
-  const { t } = useT();
+/** Customer stack: the tab shell + detail/booking screens that push over it. */
+export default function CustomerStackLayout() {
   return (
-    <Tabs
-      tabBar={(props) => <CustomTabBar {...props} icons={icons} />}
-      screenOptions={{ headerShown: false }}
-    >
-      <Tabs.Screen name="home" options={{ title: t('nav.home') }} />
-      <Tabs.Screen name="services" options={{ title: t('nav.services') }} />
-      <Tabs.Screen name="repairs" options={{ title: t('nav.myRepairs') }} />
-      <Tabs.Screen name="profile" options={{ title: t('nav.profile') }} />
-    </Tabs>
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="service-detail" options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="book" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+      <Stack.Screen name="repair/[id]" options={{ animation: 'slide_from_right' }} />
+    </Stack>
   );
 }

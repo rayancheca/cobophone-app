@@ -25,6 +25,7 @@ export const repairIcon: Record<RepairTypeKey, MCIName> = {
   console_repair: 'gamepad-variant',
   controller_repair: 'controller-classic',
   smartwatch_repair: 'watch',
+  tv_repair: 'television',
   scooter_repair: 'scooter',
 };
 

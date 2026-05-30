@@ -157,3 +157,18 @@ export function addBusinessMinutes(instant: Date, minutes: number): Date {
   }
   return cursor;
 }
+
+/** The next `count` open days (at opening time), starting from `from`. */
+export function upcomingOpenDays(from: Date, count: number): Date[] {
+  const p = toMadridParts(from);
+  const out: Date[] = [];
+  for (let i = 0; out.length < count && i < 30; i++) {
+    const wall = shiftDays(p.year, p.month0, p.day, i);
+    if (SHOP_HOURS[wall.weekday]) {
+      out.push(
+        madridWallToInstant(wall.year, wall.month0, wall.day, Math.floor(OPEN_MINUTES / 60), OPEN_MINUTES % 60),
+      );
+    }
+  }
+  return out;
+}

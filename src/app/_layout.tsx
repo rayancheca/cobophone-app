@@ -9,6 +9,7 @@ import { hydrateLanguage } from '@/i18n';
 import { ThemeProvider, useAppFonts, useTheme } from '@/theme';
 import { useAuthStore } from '@/store/authStore';
 import { useAuthRedirect } from '@/store/useAuthRedirect';
+import { useDataStore } from '@/store/dataStore';
 
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -34,10 +35,12 @@ function RootContent() {
   const ready = useBootstrap();
   const theme = useTheme();
   const hydrateAuth = useAuthStore((s) => s.hydrate);
+  const hydrateData = useDataStore((s) => s.hydrate);
 
   useEffect(() => {
     void hydrateAuth();
-  }, [hydrateAuth]);
+    hydrateData();
+  }, [hydrateAuth, hydrateData]);
 
   useAuthRedirect();
 

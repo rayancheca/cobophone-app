@@ -1,5 +1,6 @@
-## CURRENT PHASE: 2 — Navigation shell + role-based routing
-## LAST COMPLETED STEP: Phase 1 done & committed (bbb53c7). Theme + i18n + UI kit; iOS bundle verified via expo export.
-## NEXT STEP: Build route groups (auth)/(customer)/(admin), stubbed Zustand auth store with __DEV__ role switcher, AuthGate redirect, animated custom tab bars, placeholder screens.
+## CURRENT PHASE: 5 + 3 — Catalog data layer, then Customer UI (incl. signature tracker)
+## LAST COMPLETED STEP: Pure simulation engine (businessHours, computeStageSchedule, repairProgress) + 35 Jest tests passing; committed (64ac125). Phases 1 & 2 done.
+## NEXT STEP: dataSource flag + fallbackCatalog + CatalogRepository (Woo adapter + fallback) + useCatalog; then customer Home, Services browse, Booking flow, My Repairs + animated van tracker, store layer.
 ## RUNNABLE: yes
-## BLOCKERS: none
+## BLOCKERS: none (WooCommerce keys deferred/non-blocking; Firebase deferred to Phase 4)
+## NOTE: Built pure engine early (Phase 6 logic) since the tracker visualizes it. Firestore wiring still pending in Phase 6.

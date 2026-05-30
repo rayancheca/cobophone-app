@@ -146,6 +146,18 @@ export const repairEstimates: Record<RepairTypeKey, RepairEstimate> = {
       { stage: 'ready_for_pickup', minutes: 0 },
     ],
   },
+  // TV: 2–5 business days, diagnosis required (panel vs. board varies hugely).
+  tv_repair: {
+    isDiagnosisRequired: true,
+    stages: [
+      { stage: 'received', minutes: 10 },
+      { stage: 'diagnosing', minutes: 120 },
+      { stage: 'awaiting_parts', minutes: ONE_BUSINESS_DAY },
+      { stage: 'repairing', minutes: 300 },
+      { stage: 'quality_check', minutes: 45 },
+      { stage: 'ready_for_pickup', minutes: 0 },
+    ],
+  },
   // Smartwatch: 1–2 business days.
   smartwatch_repair: {
     isDiagnosisRequired: false,
