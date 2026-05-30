@@ -1,6 +1,5 @@
-## CURRENT PHASE: 5 + 3 — Catalog data layer, then Customer UI (incl. signature tracker)
-## LAST COMPLETED STEP: Pure simulation engine (businessHours, computeStageSchedule, repairProgress) + 35 Jest tests passing; committed (64ac125). Phases 1 & 2 done.
-## NEXT STEP: dataSource flag + fallbackCatalog + CatalogRepository (Woo adapter + fallback) + useCatalog; then customer Home, Services browse, Booking flow, My Repairs + animated van tracker, store layer.
+## CURRENT PHASE: Review gate, then 4/8/9 (code+docs) and 10 (README)
+## LAST COMPLETED STEP: Phase 7 admin app done & committed (3b6ca00). Phases 1,2,3,5,7 + engine(6 logic) complete. App fully functional end-to-end on mock/local data. tsc clean, bundles, 35 tests pass.
+## NEXT STEP: Run multi-agent review workflow (design/a11y/i18n/RN-correctness/bugs) over the built app; fix confirmed findings. Then Firebase code (Phase 4), Cloud Functions (8), EAS config (9), README + polish (10) — human steps documented.
 ## RUNNABLE: yes
-## BLOCKERS: none (WooCommerce keys deferred/non-blocking; Firebase deferred to Phase 4)
-## NOTE: Built pure engine early (Phase 6 logic) since the tracker visualizes it. Firestore wiring still pending in Phase 6.
+## BLOCKERS: none for local build. Firebase/EAS/APNs are documented HUMAN STEPs (not started in code yet).

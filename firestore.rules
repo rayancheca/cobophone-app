@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// CoboPhone Firestore security rules.
+// Customers may read/write only their own user doc, read their own repairs,
+// and create/read their own bookings. Admins (custom claim admin:true) have
+// full access. Repair *state* is admin-managed (customers cannot advance it).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.admin == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid) || isAdmin();
+    }
+
+    match /repairs/{repairId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.customerUid == request.auth.uid);
+      // A customer may create a repair for themselves (booking → drop-off flow).
+      allow create: if isAdmin() ||
+        (isSignedIn() && request.resource.data.customerUid == request.auth.uid);
+      // Stage / price / hold changes are admin-only.
+      allow update, delete: if isAdmin();
+
+      match /notes/{noteId} {
+        allow read, write: if isAdmin();
+      }
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.customerUid == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.customerUid == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // Everything else: deny.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

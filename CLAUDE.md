@@ -36,6 +36,11 @@ CoboPhone customer + admin mobile app. One codebase, two roles (customer + admin
 - **2026-05-30** Theme/lang preference persisted with expo-secure-store.
 - **2026-05-30** Catalog source flag `USE_WOOCOMMERCE=false`; hardcoded `FallbackCatalog` ships now, `WooCommerceCatalog` behind the flag + auto-fallback on error.
 - **2026-05-30** Repair progress is **derived client-side** from a precomputed `schedule[]` (business-hours-aware) + optional admin override/hold. No server cron needed for display; Cloud Functions only send pushes (Phase 8).
+- **2026-05-30** Europe/Madrid DST handled **without Intl** (deterministic last-Sunday rule in `businessHours.ts`) so Node tests and Hermes behave identically.
+- **2026-05-30** Continuous animations gate on `useReducedMotion()` (Reanimated) for vestibular safety; final state still shown.
+- **2026-05-30** `shopStore` (accepting-bookings + holiday banner) persisted; the banner surfaces on customer Home. Booking creates a Booking **and** a Repair (same-day drop-off model) so the customer sees live tracking immediately; admins can also convert future bookings → repairs.
+- **2026-05-30** Firebase is scaffolded as deployable artifacts (`firestore.rules`, `storage.rules`, `firestore.indexes.json`, `firebase.json`, `functions/`, `scripts/setAdmin.ts`) + `docs/firebase-setup.md` / `docs/notifications.md`. App-side `@react-native-firebase` wiring is the final HUMAN STEP (needs a dev build + the GoogleService config files); the app runs on the dev-stub + local store until then.
+- **2026-05-30** EAS: `eas.json` profiles — `preview` builds an **APK** (Android sideload), `production` an AAB (iOS TestFlight via `eas submit`). Bundle id / package `es.cobophone.app` in `app.json`.
 
 ## Repair pipeline (core domain)
 Ordered stages: `received → diagnosing → awaiting_parts (conditional) → repairing → quality_check → ready_for_pickup → completed`.
